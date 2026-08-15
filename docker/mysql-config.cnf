@@ -1,0 +1,15 @@
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld]
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+default-storage-engine = InnoDB
+max_connections = 256
+table_open_cache = 256
+query_cache_limit = 1M
+query_cache_size = 16M
+innodb_buffer_pool_size = 128M
+
+[client]
+default-character-set = utf8mb4

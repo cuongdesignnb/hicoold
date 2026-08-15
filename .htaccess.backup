@@ -1,0 +1,114 @@
+RewriteEngine On
+#RewriteCond %{HTTP_USER_AGENT} ^$
+<FilesMatch "\.php$">
+    SetEnvIf Request_URI "^/orderesim/return\.php$" log_request=1
+    SetEnvIfNoCase REQUEST_METHOD "^(POST|PUT)$" has_body=true
+</FilesMatch>
+
+<IfModule mod_log_config.c>
+    CustomLog "|php -q /home/gyeoecyohosting/public_html/esim.socdo.com/orderesim/log_request.php" combined env=!dont_log
+</IfModule>
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+RewriteCond %{HTTPS} !on
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^uploads/thumb/(.*)x(.*)/(.*)/(.*)/(.*)$ uploads/thumb/index.php?frame=pview&w=$1&h=$2&src=$3/$4/$5&%{QUERY_STRING} [L]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+
+#RewriteRule ^dashboard/ajax/ $ dashboard/source/index.php?&%{QUERY_STRING} [L]
+RewriteRule ^dashboard/(.*)$ dashboard/index.php?&%{QUERY_STRING} [L]
+RewriteRule ^dashboard/(.*)/$ dashboard/index.php?&%{QUERY_STRING} [L]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?router=$1&%{QUERY_STRING} [L]
+#RewriteRule ^ index.php [QSA,L]
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php7_module>
+   php_flag display_errors Off
+   php_value max_execution_time 3000
+   php_value max_input_time 6000
+   php_value max_input_vars 1000
+   php_value memory_limit 128M
+   php_value post_max_size 8M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/ea-php74"
+   php_value upload_max_filesize 2M
+   php_flag zlib.output_compression Off
+</IfModule>
+<IfModule lsapi_module>
+   php_flag display_errors Off
+   php_value max_execution_time 3000
+   php_value max_input_time 6000
+   php_value max_input_vars 1000
+   php_value memory_limit 128M
+   php_value post_max_size 8M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/ea-php74"
+   php_value upload_max_filesize 2M
+   php_flag zlib.output_compression Off
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
+Redirect 301 /bo-phat-wifi-4g-zte-softbank-305zt-trai-nghiem-toc-do-4g-sieu-nhanh https://hico.vn/bo-phat-wifi-4g-softbank-305zt-zte
+Redirect 301 /esim-du-lich-trung-quoc-5-30-ngay https://hico.vn/esim-du-lich-trung-quoc
+Redirect 301 /esim-du-lich-trung-quoc-mang-china-mobile https://hico.vn/esim-du-lich-trung-quoc
+
+
+Redirect 301 /sim-du-lich-singapore https://hico.vn/sim-du-lich-singapore-malaysia
+
+
+Redirect 301 /bo-phat-wifi-4g-huawei-b315s-936 https://hico.vn/bo-phat-wifi-4g-huawei-b315
+
+Redirect 301 /esim-da-quoc-gia-multi-region-i-77-quoc-gia-tren-the-gioi https://hico.vn/esim-du-lich-multi-region-i
+Redirect 301 /esim-du-lich-46-quoc-gia-chau-a-chau-au-tu-3-30-ngay https://hico.vn/esim-chau-au-europe-b
+Redirect 301 /esim-du-lich-chau-au-europe-orange-khong-gioi-han-nghe-goi-tai-chau-au-mien-phi-tin-nhan-thanh-toan-online-quet-ma-qr-nhan-esim https://hico.vn/esim-chau-au-nghe-goi-data
+Redirect 301 /Bo-Phat-Wifi-4G-5G-di-dong-ZTE-F50-Toc-do-5G-Download-1.6Gbps-Upload-225Mbps https://hico.vn/bo-phat-wifi-5g-zte-f50
+Redirect 301 /sim-du-lich-chau-au-10-30-ngay https://hico.vn/sim-du-lich-chau-au
+Redirect 301 /sim-4g-mobifone-12fd50 https://hico.vn/sim-4g-mobifone-150gb-thang
+Redirect 301 /sim-4g-vinaphone-f-happy-tang-2gb-ngay-tron-goi-12-thang https://hico.vn/sim-4g-5g-vinaphone-f-happy-12-thang
+Redirect 301 /sim-4g-mobifone-cs3n-tang-6gb-ngay-tron-goi-03-thang https://hico.vn/sim-4g-mobifone-150gb-thang
+Redirect 301 /usb-3g-4g-phat-wifi-toc-do-cao-on-dinh-gia-re-dung-da-mang https://hico.vn/usb-phat-wifi-4g-glofi-f8
+Redirect 301 /usb-dcom-4g https://hico.vn/usb-dcom-3g-4g
+Redirect 301 /usb-dcom-3g https://hico.vn/usb-dcom-3g-4g
+Redirect 301 /sim-4g-viettel-tron-goi-12-thang https://hico.vn/sim-4g-viettel
+Redirect 301 /bo-phat-wifi-4g-alcatel-ee120 https://hico.vn/bo-phat-wifi-4g-alcatel-ee120
+Redirect 301 /sim-du-lich-nhat-ban https://hico.vn/sim-du-lich-nhat-ban-kddi
+Redirect 301 /bo-phat-wifi-3g-4g-zte-mf253s https://hico.vn/bo-phat-wifi-4g-zte-mf253s
+Redirect 301 /
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

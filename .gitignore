@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Logs and debug files
+*.log
+error_log
+cart_errors.log
+
+# Session & temporary files
+cookies.txt
+PHPSESSID*
+*.tmp
+*.temp
+
+# Cache
+cache/*
+!cache/.gitkeep
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Large ZIP archives
+uploads/*.zip

@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # PHP Web Application
+  hico-web:
+    build: .
+    container_name: hico-web-app
+    ports:
+      - "8947:80"  # Port random 8947 để tránh conflict
+    volumes:
+      - ./:/var/www/html
+      - ./uploads:/var/www/html/uploads
+      - ./cache:/var/www/html/cache
+    environment:
+      - DB_HOST=hico-mysql
+      - DB_NAME=hico_database
+      - DB_USER=hico_user
+      - DB_PASSWORD=hico_password_2024
+    depends_on:
+      - hico-mysql
+    networks:
+      - hico-network
+
+  # MySQL Database  
+  hico-mysql:
+    image: mysql:8.0
+    container_name: hico-mysql-db
+    ports:
+      - "3347:3306"  # Port random 3347 cho MySQL
+    environment:
+      MYSQL_ROOT_PASSWORD: hico_root_password_2024
+      MYSQL_DATABASE: hico_database
+      MYSQL_USER: hico_user
+      MYSQL_PASSWORD: hico_password_2024
+      MYSQL_CHARACTER_SET_SERVER: utf8mb4
+      MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+    volumes:
+      - hico_mysql_data:/var/lib/mysql
+      - ./agntqhodhosting_sim4gclone.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./docker/mysql-config.cnf:/etc/mysql/conf.d/mysql-config.cnf:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - hico-network
+
+  # PHPMyAdmin (Optional - for database management)
+  hico-phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: hico-phpmyadmin
+    ports:
+      - "8948:80"  # Port khác để access phpmyadmin
+    environment:
+      PMA_HOST: hico-mysql
+      PMA_PORT: 3306
+      PMA_USER: hico_user
+      PMA_PASSWORD: hico_password_2024
+      MYSQL_ROOT_PASSWORD: hico_root_password_2024
+    depends_on:
+      - hico-mysql
+    networks:
+      - hico-network
+
+volumes:
+  hico_mysql_data:
+    driver: local
+
+networks:
+  hico-network:
+    driver: bridge

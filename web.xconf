@@ -1,0 +1,39 @@
+add_header 'Referrer-Policy' 'same-origin';
+rewrite ^/sitemap\.xml$ /sitemap.php last;
+rewrite ^/don-hang.html$ /ajax/order.php?&$query_string last;
+rewrite ^/gio-hang.html$ /index.php?frame=cart&$query_string last;
+rewrite ^/finish.html$ /index.php?frame=finish&$query_string last;
+rewrite ^/buildpc.html$ /index.php?frame=buildpc&$query_string last;
+rewrite ^/tim-kiem.html$ /index.php?frame=search&$query_string last;
+rewrite ^/yeu-cau-ky-thuat.html$ /index.php?frame=support&$query_string last;
+rewrite ^/tin-tuc.html$ /index.php?frame=new_cat&tname=$1&tin_id=689&$query_string last;
+rewrite ^/tai-lieu.html$ /index.php?frame=tailieu&tname=tin-tuc&ncat=0&$query_string last;
+rewrite ^/page/(.*)-p([0-9]+).html$ /index.php?frame=page&pcat=$1&page=$2&$query_string last;
+rewrite ^/upload/thumb/(.*)x(.*)/(.*)/(.*)/(.*)$ /upload/thumb/index.php?frame=pview&w=$1&h=$2&src=$3/$4/$5&$query_string last;
+rewrite ^/dashboard/$ /dashboard/index.php?&$query_string last;
+rewrite ^/dashboard/index.html$ /dashboard/index.php?&$query_string last;
+rewrite ^/dashboard/dang-nhap.html$ /dashboard/login.php?&$query_string last;
+rewrite ^/dashboard/thong-tin-co-ban.html$ /dashboard/pages/module_coban.php?&$query_string last;
+rewrite ^/dashboard/banner.html$ /dashboard/pages/module_banner.php?&$query_string last;
+rewrite ^/dashboard/thuonghieu.html$ /dashboard/pages/module_thuonghieu.php?&$query_string last;
+rewrite ^/dashboard/json$ /dashboard/ajax/index.php;
+rewrite ^/dashboard/json_coban$ /dashboard/ajax/coban.php;
+rewrite ^/dashboard/ajax/$ /dashboard/ajax/index.php;
+rewrite ^/dashboard/pages/(.*).html$ /dashboard/pages/$1.php;
+rewrite ^/dashboard/pages/category-list.html$ /dashboard/pages/category-list.php;
+rewrite ^/dashboard/captcha.html$ /dashboard/module/captcha.php;
+rewrite ^/(.*)-th([0-9]+).html$ /index.php?frame=pro_brand&tname=$1&tin_id=$2&$query_string last;
+rewrite ^/(.*)-pc([0-9]+).html$ /index.php?frame=pro_cat&tname=$1&tin_id=$2&$query_string last;
+rewrite ^/(.*)-pv([0-9]+).html$ /index.php?frame=pro_view&tname=$1&tin_id=$2&$query_string last;
+rewrite ^/(.*)-nc([0-9]+).html$ /index.php?frame=new_cat&tname=$1&tin_id=$2&$query_string last;
+rewrite ^/(.*)-nv([0-9]+).html$ /index.php?frame=new_view&tname=$1&tin_id=$2&$query_string last;
+rewrite ^/tin-tuc/(.*).html$ /index.php?frame=new_view&tin_id=$1&$query_string last;
+rewrite ^/(.*)-pages([0-9]+).html$ /index.php?frame=pages&tname=$1&tin_id=$2&$query_string last;
+rewrite ^/(.*)-events([0-9]+).html$ /module/events.php?frame=pages&tname=$1&tin_id=$2&$query_string last;
+rewrite ^/(.*)/(.*).html$ /index.php?frame=pro_views&tname=$1&tin_id=$2&$query_string last;
+if (!-e $request_filename){
+rewrite ^/(.*)$ /index.php?router=$1&$query_string last;
+}
+if (!-e $request_filename){
+rewrite ^(.*)$ /%1 redirect;
+}

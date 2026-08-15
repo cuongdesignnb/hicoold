@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packery Album</title>
+    <!-- Link to Masonry or Packery (You can choose one of them) -->
+    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .grid {
+            width: 80%;
+            margin: 0 auto;
+        }
+        .grid-item {
+            width: 30%;
+            margin-bottom: 10px;
+        }
+        .grid-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid">
+        <div class="grid-item"><img src="https://via.placeholder.com/300x200" alt="Image 1"></div>
+        <div class="grid-item"><img src="https://via.placeholder.com/300x250" alt="Image 2"></div>
+        <div class="grid-item"><img src="https://via.placeholder.com/300x300" alt="Image 3"></div>
+        <div class="grid-item"><img src="https://via.placeholder.com/300x350" alt="Image 4"></div>
+        <div class="grid-item"><img src="https://via.placeholder.com/300x400" alt="Image 5"></div>
+        <div class="grid-item"><img src="https://via.placeholder.com/300x450" alt="Image 6"></div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize Masonry or Packery layout
+            var $grid = $('.grid').masonry({
+                itemSelector: '.grid-item',
+                columnWidth: '.grid-item',
+                percentPosition: true
+            });
+
+            // Function to randomly change images
+            function changeImage() {
+                var $items = $('.grid-item img');
+                $items.each(function() {
+                    var newImage = "https://via.placeholder.com/" + Math.floor(Math.random() * 500 + 200) + "x" + Math.floor(Math.random() * 500 + 200);
+                    $(this).fadeOut(500, function() {
+                        $(this).attr("src", newImage).fadeIn(500);
+                    });
+                });
+            }
+
+            // Call changeImage every 5 seconds
+            setInterval(changeImage, 5000);
+        });
+    </script>
+
+</body>
+</html>

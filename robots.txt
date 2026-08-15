@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /tmp/
+Disallow: /private/
+Allow: /
+Sitemap: https://hico.vn/sitemap.xml
